@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#cac1ba">
+  <title>Tulsi Imperia Food Pass</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><img class="logo" src="icon-192.png" alt="Tulsi Imperia logo"><div><strong id="title">Tulsi Imperia</strong><small id="sub"></small></div><button id="lang" type="button">ગુજરાતી</button></header>
+  <div id="offline" hidden></div>
+  <main id="main"></main>
+  <nav id="nav" hidden></nav>
+  <div id="toast" role="status"></div>
+  <div id="print"></div>
+  <script src="lib-qrcode.js"></script>
+  <script src="lib-jsqr.js"></script>
+  <script src="lib-xlsx.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

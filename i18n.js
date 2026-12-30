@@ -1,0 +1,75 @@
+const S = {
+  // key: [English, Gujarati]
+  add: ["Add", "ઉમેરો"], scan: ["Scan", "સ્કેન"], flats: ["Flats", "ફ્લેટ"], summary: ["Summary", "સારાંશ"], more: ["More", "વધુ"],
+  signIn: ["Sign in with Google", "Google થી લૉગિન કરો"], signOut: ["Sign out", "લૉગઆઉટ"],
+  staffOnly: ["For committee volunteers only", "ફક્ત કમિટી સ્વયંસેવકો માટે"],
+  notAllowed: ["This account is not approved. Ask the admin to add:", "આ એકાઉન્ટને મંજૂરી નથી. એડમિનને આ ઉમેરવા કહો:"],
+  setupNeeded: ["Setup is not finished. Paste your Firebase settings in config.js (see the setup guide).", "સેટઅપ બાકી છે. config.js માં Firebase સેટિંગ્સ ઉમેરો."],
+  noEvent: ["No event yet. The admin must create one in More.", "હજી કોઈ કાર્યક્રમ નથી. એડમિન 'વધુ' માં બનાવે."],
+  loading: ["Loading…", "લોડ થાય છે…"],
+  wing: ["Wing", "વિંગ"], flat: ["Flat number", "ફ્લેટ નંબર"], name: ["Name", "નામ"], phone: ["WhatsApp number", "WhatsApp નંબર"],
+  members: ["Members", "સભ્યો"], jain: ["Jain plates (out of members)", "જૈન થાળી (સભ્યોમાંથી)"], jainShort: ["Jain", "જૈન"], regular: ["Regular", "સાદી"],
+  msgLang: ["Message language", "મેસેજની ભાષા"], total: ["Total", "કુલ"], perPlate: ["per plate", "પ્રતિ થાળી"],
+  payNow: ["Payment now", "અત્યારે ચુકવણી"], paidFull: ["Paid in full", "પૂરી ચુકવણી"], payLater: ["Will pay later", "પછી આપશે"], partPaid: ["Part payment", "થોડી ચુકવણી"],
+  amount: ["Amount ₹", "રકમ ₹"], mode: ["Paid by", "ચુકવણી રીત"], cash: ["Cash", "રોકડ"], upi: ["UPI", "UPI"],
+  save: ["Save", "સાચવો"], saveChanges: ["Save changes", "ફેરફાર સાચવો"], back: ["Back", "પાછા"], open: ["Open", "ખોલો"],
+  exists: ["This flat is already booked.", "આ ફ્લેટ પહેલેથી નોંધાયેલો છે."],
+  saved: ["Saved", "સાચવ્યું"],
+  stUnpaid: ["NOT PAID", "પૈસા બાકી"], stOk: ["PAID", "ચુકવાઈ ગયું"], stDone: ["ALL SERVED", "બધાએ જમી લીધું"], stCancelled: ["CANCELLED", "રદ"],
+  collectAmt: ["Collect ₹{n}", "₹{n} લેવાના બાકી"], refundDue: ["Refund due ₹{n}", "₹{n} પાછા આપવાના"],
+  markPaid: ["Mark ₹{n} received", "₹{n} મળ્યા"],
+  paid: ["Paid", "ચુકવેલ"], served: ["Served", "જમ્યા"], left: ["Left", "બાકી"],
+  howMany: ["How many are eating now?", "અત્યારે કેટલા જમશે?"],
+  serveN: ["Give {n} plate(s)", "{n} થાળી આપો"], undo: ["Undo {n} plate(s)", "{n} થાળી પાછી લો"],
+  blocked: ["Plates unlock after payment is marked.", "ચુકવણી નોંધ્યા પછી જ થાળી મળશે."],
+  sendWa: ["Send on WhatsApp", "WhatsApp પર મોકલો"], showQr: ["Show QR", "QR બતાવો"], copyLink: ["Copy link", "લિંક કૉપી કરો"], copied: ["Link copied", "લિંક કૉપી થઈ"],
+  edit: ["Edit", "સુધારો"], cancelB: ["Cancel booking", "બુકિંગ રદ કરો"], restoreB: ["Restore booking", "બુકિંગ પાછું લાવો"],
+  newQr: ["Issue new QR (old stops working)", "નવો QR બનાવો (જૂનો બંધ થશે)"], newQrAsk: ["Make a new QR? The old one will stop working.", "નવો QR બનાવવો છે? જૂનો બંધ થશે."],
+  refundBtn: ["Record refund", "રિફંડ નોંધો"], refundAsk: ["Amount to refund ₹", "પાછી આપવાની રકમ ₹"],
+  cancelAsk: ["Cancel booking for {f}?", "{f} નું બુકિંગ રદ કરવું છે?"],
+  keepMoney: ["Keep the money", "પૈસા પાછા નથી આપવા"], refundCash: ["Refund in cash", "રોકડ પાછા આપો"], refundUpi: ["Refund by UPI", "UPI થી પાછા આપો"], confirm: ["Confirm", "પાક્કું કરો"],
+  search: ["Search flat (D-301) or name", "ફ્લેટ (D-301) અથવા નામ શોધો"], all: ["All", "બધા"], none: ["Nothing found", "કંઈ મળ્યું નહીં"],
+  startCam: ["Start camera", "કેમેરા ચાલુ કરો"], scanHint: ["Point the camera at the resident's QR", "QR સામે કેમેરા રાખો"],
+  camError: ["Camera could not start. Allow camera permission, or search the flat in Flats.", "કેમેરા ચાલુ ન થયો. પરવાનગી આપો, અથવા 'ફ્લેટ' માં શોધો."],
+  badQr: ["This is not a food pass QR.", "આ ભોજન પાસ QR નથી."], oldQr: ["This QR is cancelled. A newer one was issued.", "આ QR રદ થયો છે. નવો QR બનાવાયો છે."],
+  otherEvent: ["This QR is for another event.", "આ QR બીજા કાર્યક્રમનો છે."],
+  flatsBooked: ["Flats booked", "નોંધાયેલા ફ્લેટ"], booked: ["Plates booked", "બુક થાળી"], dueTotal: ["Booking amount", "કુલ રકમ"], collected: ["Collected", "મળેલ રકમ"], pending: ["Pending", "બાકી રકમ"], refunds: ["Refund due", "પાછા આપવાના"],
+  byWing: ["By wing (flats · served/booked)", "વિંગ પ્રમાણે (ફ્લેટ · જમ્યા/બુક)"], byPerson: ["Money collected by", "કોણે પૈસા લીધા"],
+  export: ["Download Excel", "Excel ડાઉનલોડ"], print: ["Print backup list", "બેકઅપ લિસ્ટ પ્રિન્ટ કરો"],
+  events: ["Events", "કાર્યક્રમો"], eventName: ["Event name", "કાર્યક્રમનું નામ"], date: ["Date", "તારીખ"], rate: ["Price per plate ₹", "એક થાળીનો ભાવ ₹"],
+  allowUnpaid: ["Allow plates before payment", "ચુકવણી પહેલાં થાળી આપવા દો"], createEvent: ["Create new event", "નવો કાર્યક્રમ બનાવો"], updateEvent: ["Update this event", "આ કાર્યક્રમ સુધારો"],
+  rateNote: ["A new price applies only to new bookings.", "નવો ભાવ ફક્ત નવા બુકિંગ પર લાગુ થશે."], current: ["Current event", "ચાલુ કાર્યક્રમ"],
+  volunteers: ["Volunteers", "સ્વયંસેવકો"], gmail: ["Volunteer's Gmail", "સ્વયંસેવકનું Gmail"], addVol: ["Add volunteer", "સ્વયંસેવક ઉમેરો"], remove: ["Remove", "કાઢો"], allowAgain: ["Allow again", "ફરી મંજૂરી"],
+  history: ["History", "ઇતિહાસ"], showHistory: ["Show history", "ઇતિહાસ જુઓ"],
+  check: ["Run security check", "સુરક્ષા તપાસ કરો"], checkPass: ["Protected", "સુરક્ષિત"], checkFail: ["NOT PROTECTED", "સુરક્ષિત નથી"],
+  offline: ["No internet. Changes cannot be saved now.", "ઇન્ટરનેટ નથી. હમણાં સાચવી શકાશે નહીં."],
+  errFlat: ["Choose wing and a valid flat number.", "વિંગ અને સાચો ફ્લેટ નંબર લખો."], errName: ["Name is too long.", "નામ બહુ લાંબું છે."],
+  errPhone: ["Enter a 10-digit mobile number, or leave it empty.", "10 અંકનો મોબાઇલ નંબર લખો, અથવા ખાલી રાખો."],
+  errMembers: ["Members must be 1 to 30.", "સભ્યો 1 થી 30 હોવા જોઈએ."], errJain: ["Jain plates cannot be more than members.", "જૈન થાળી સભ્યોથી વધુ ન હોય."],
+  errAmount: ["Check the amount.", "રકમ તપાસો."], errCancelled: ["This booking is cancelled.", "આ બુકિંગ રદ છે."],
+  errBelowServed: ["Members cannot be less than plates already served.", "અપાયેલી થાળીથી ઓછા સભ્યો ન થાય."],
+  errUnpaid: ["Not paid yet. Mark payment first.", "પૈસા બાકી છે. પહેલાં ચુકવણી નોંધો."], errTooMany: ["Not enough plates left.", "એટલી થાળી બાકી નથી."],
+  errServedCancel: ["Plates were already served, so it cannot be cancelled.", "થાળી અપાઈ ગઈ છે, રદ ન થાય."],
+  errExists: ["This flat is already booked.", "આ ફ્લેટ પહેલેથી નોંધાયેલો છે."],
+  errDenied: ["Not allowed. Check your access or try again.", "પરવાનગી નથી. ફરી પ્રયાસ કરો."],
+  errGeneric: ["Something went wrong. Please try again.", "કંઈક ખોટું થયું. ફરી પ્રયાસ કરો."],
+  errDomain: ["This web address is not yet added in Firebase (Authorized domains).", "આ વેબ સરનામું Firebase માં ઉમેર્યું નથી."],
+  errBrowser: ["Login window was blocked. Open this page in Chrome or Safari (not inside WhatsApp).", "લૉગિન વિન્ડો બંધ થઈ. Chrome કે Safari માં ખોલો."],
+  // resident pass page
+  foodPass: ["Food Pass", "ભોજન પાસ"], passHint: ["Show this QR at the food counter. Do not share it.", "જમવાના કાઉન્ટર પર આ QR બતાવો. બીજાને ન મોકલો."],
+  passBad: ["This pass is not valid. Please ask a volunteer.", "આ પાસ માન્ય નથી. સ્વયંસેવકને પૂછો."],
+  passUnpaid: ["Payment pending: ₹{n}. Please pay at the counter.", "₹{n} બાકી છે. કૃપા કરી કાઉન્ટર પર ચૂકવો."],
+  waText: [
+    "{s} - {e} ({d})\nFlat {f}: {m} member(s)\n{p}\nYour food pass (show the QR at the counter):\n{l}",
+    "{s} - {e} ({d})\nફ્લેટ {f}: {m} સભ્ય\n{p}\nતમારો ભોજન પાસ (કાઉન્ટર પર QR બતાવો):\n{l}"],
+  waPaid: ["Paid ₹{n}", "₹{n} મળી ગયા"], waDue: ["Payment pending ₹{n}", "₹{n} ચૂકવવાના બાકી"],
+};
+
+export function tr(lang, key, vars = {}) {
+  const pair = S[key];
+  let out = pair ? pair[lang === "gu" ? 1 : 0] : key;
+  for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v);
+  return out;
+}
+export const getLang = () => { try { return localStorage.getItem("lang") || "en"; } catch { return "en"; } };
+export const setLang = (l) => { try { localStorage.setItem("lang", l); } catch { /* private mode */ } };
